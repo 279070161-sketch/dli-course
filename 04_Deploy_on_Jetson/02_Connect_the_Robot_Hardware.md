@@ -15,7 +15,7 @@ Keep the camera placement, robot geometry, and CAN configuration consistent with
 ## Hardware Requirements
 
 - Jetson AGX Orin or Jetson AGX Thor with JetPack 7.2
-- [reBot Arm B601 RS](https://www.seeedstudio.com/reBot-Arm-B601-RS-Bundle-p-6898.html)
+- [reBot Arm B601 RS](https://shop.seeedstudio.com.cn/reBot-B601-RS-Physical-AI-VLA-Development-Kit-with-NVIDIA-Isaac.html)
 - [USB-to-CAN adapter](https://www.seeedstudio.com/CANABLE-p-6709.html)
 - two USB cameras
 - powered USB 3.0 hub when the Jetson does not provide enough ports

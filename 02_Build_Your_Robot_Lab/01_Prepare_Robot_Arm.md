@@ -24,7 +24,7 @@ Built to be truly open. Featuring a 2.5 kg rated payload and ±0.1 mm repeatabil
 
 ![Follower Arm (reBot Arm B601-RS)](../image/c9eae9c3-c338-47ff-9b4d-e8c8416757a6.png)
 
-Product Link: [reBot Arm B601-RS Assembled Bundle](https://www.seeedstudio.com/reBot-Arm-B601-RS-Bundle-p-6898.html)
+Product Link: [reBot Arm B601-RS Assembled Bundle](https://shop.seeedstudio.com.cn/reBot-B601-RS-Physical-AI-VLA-Development-Kit-with-NVIDIA-Isaac.html)
 
 ## Calibration roBot Arm
 
