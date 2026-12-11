@@ -1236,7 +1236,7 @@
     if (heroBuyBtn) {
       heroBuyBtn.addEventListener('click', () => {
         if (window.trackEvent) {
-          window.trackEvent('click_buy_hardware', { location: 'hero', url: 'https://www.seeedstudio.com/reBot-Arm-B601-RS-Bundle-p-6898.html' });
+          window.trackEvent('click_buy_hardware', { location: 'hero', url: 'https://shop.seeedstudio.com.cn/reBot-B601-RS-Physical-AI-VLA-Development-Kit-with-NVIDIA-Isaac.html' });
         }
       });
     }
