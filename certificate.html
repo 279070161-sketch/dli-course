@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap"
     rel="stylesheet">
 
   <!-- Font Awesome Icons -->
@@ -54,7 +54,7 @@
     }
 
     body {
-      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'JetBrains Mono', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--nv-dark-bg);
       color: var(--text-primary);
       min-height: 100vh;
@@ -863,13 +863,15 @@
         ctx.textBaseline = 'alphabetic';
         ctx.textAlign = 'left';
 
-        if (isZh) {
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(54 * sx, 84 * sy, 635 * sx, 166 * sy);
-          ctx.fillRect(54 * sx, 326 * sy, 386 * sx, 224 * sy);
+        // Mask left-side text regions in both ZH and EN modes so all English text uniformly renders in Montserrat
+        // while preserving the green notched border, top-right Seeed/NVIDIA logos, green underline, and robot illustration
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(54 * sx, 84 * sy, 635 * sx, 166 * sy);
+        ctx.fillRect(54 * sx, 326 * sy, 386 * sx, 224 * sy);
 
+        if (isZh) {
           ctx.fillStyle = '#111827';
-          ctx.font = `600 ${16 * sy}px "JetBrains Mono", "Noto Sans SC", sans-serif`;
+          ctx.font = `600 ${16 * sy}px "Montserrat", "Noto Sans SC", sans-serif`;
           let kx = leftX;
           ['结', '业', '证', '书'].forEach(ch => {
             ctx.fillText(ch, kx, 109.75 * sy);
@@ -877,11 +879,11 @@
           });
 
           ctx.fillStyle = '#000000';
-          ctx.font = `900 ${38 * sy}px "Noto Sans SC", "JetBrains Mono", sans-serif`;
+          ctx.font = `900 ${38 * sy}px "Noto Sans SC", "Montserrat", sans-serif`;
           ctx.fillText('学习具身智能', leftX, 157 * sy);
 
-          const subNormalFont = `700 ${13.8 * sy}px "JetBrains Mono", "Noto Sans SC", sans-serif`;
-          const subHighlightFont = `italic 700 ${14.2 * sy}px "JetBrains Mono", sans-serif`;
+          const subNormalFont = `700 ${13.8 * sy}px "Montserrat", "Noto Sans SC", sans-serif`;
+          const subHighlightFont = `italic 700 ${14.2 * sy}px "Montserrat", sans-serif`;
           drawStyledSegments(ctx, [
             { text: '基于 ', font: subNormalFont, color: '#111827' },
             { text: 'Seeed reBot Arm', font: subHighlightFont, color: '#8DC31F' },
@@ -891,11 +893,11 @@
           ], leftX, 195 * sy);
 
           ctx.fillStyle = '#5c6468';
-          ctx.font = `500 ${10.5 * sy}px "JetBrains Mono", "Noto Sans SC", sans-serif`;
+          ctx.font = `500 ${10.5 * sy}px "Montserrat", "Noto Sans SC", sans-serif`;
           ctx.fillText('本证书谨授予', leftX, 234.15 * sy);
 
           ctx.fillStyle = '#111827';
-          ctx.font = `600 ${11.5 * sy}px "JetBrains Mono", "Noto Sans SC", sans-serif`;
+          ctx.font = `600 ${11.5 * sy}px "Montserrat", "Noto Sans SC", sans-serif`;
           drawWrappedText(
             ctx,
             '顺利完成《学习具身智能：基于 Seeed reBot Arm 与 NVIDIA Isaac 的 Sim-to-Real VLA 完整开发链路》课程学习与结业考核。',
@@ -906,7 +908,7 @@
           );
 
           ctx.fillStyle = '#5c6468';
-          ctx.font = `400 ${9.6 * sy}px "JetBrains Mono", "Noto Sans SC", sans-serif`;
+          ctx.font = `400 ${9.6 * sy}px "Montserrat", "Noto Sans SC", sans-serif`;
           drawWrappedText(
             ctx,
             '课程涵盖四大实战阶段 —— LeRobot 遥操作采集、Isaac Sim 数字孪生合成与域随机化、Isaac GR00T VLA 模型微调，以及 Jetson Thor 边缘实时推理部署，学员已在真实硬件平台上完整跑通端到端 Sim-to-Real 链路。',
@@ -917,13 +919,66 @@
           );
 
           ctx.fillStyle = '#5c6468';
-          ctx.font = `500 ${10 * sy}px "JetBrains Mono", "Noto Sans SC", sans-serif`;
+          ctx.font = `500 ${10 * sy}px "Montserrat", "Noto Sans SC", sans-serif`;
           ctx.fillText(`颁发日期：${fixedDateStr}`, leftX, 531.805 * sy);
         } else {
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(64 * sx, 519 * sy, 165 * sx, 20 * sy);
+          // English mode — all typography uniformly rendered in Montserrat
+          // 1. Wide-tracked kicker: CERTIFICATE OF
+          ctx.fillStyle = '#111827';
+          ctx.font = `600 ${16.5 * sy}px "Montserrat", sans-serif`;
+          let kx = leftX;
+          for (const ch of 'CERTIFICATE OF') {
+            ctx.fillText(ch, kx, 109.75 * sy);
+            kx += ctx.measureText(ch).width + (ch === ' ' ? 4.5 * sx : 5.2 * sx);
+          }
+
+          // 2. Main title
+          ctx.fillStyle = '#000000';
+          ctx.font = `800 ${38 * sy}px "Montserrat", sans-serif`;
+          ctx.fillText('Learning Physical AI', leftX, 157 * sy);
+
+          // 3. Subtitle with green bold-italic highlights
+          const subNormalFont = `600 ${14.2 * sy}px "Montserrat", sans-serif`;
+          const subHighlightFont = `italic 700 ${14.4 * sy}px "Montserrat", sans-serif`;
+          drawStyledSegments(ctx, [
+            { text: 'A Sim-to-Real VLA Pipeline with ', font: subNormalFont, color: '#111827' },
+            { text: 'Seeed reBot Arm', font: subHighlightFont, color: '#8DC31F' },
+            { text: ' and ', font: subNormalFont, color: '#111827' },
+            { text: 'NVIDIA Isaac', font: subHighlightFont, color: '#8DC31F' }
+          ], leftX, 195 * sy);
+
+          // 4. Presented to
           ctx.fillStyle = '#5c6468';
-          ctx.font = `500 ${10 * sy}px "JetBrains Mono", monospace`;
+          ctx.font = `500 ${10.5 * sy}px "Montserrat", sans-serif`;
+          ctx.fillText('This certificate is presented to', leftX, 234.15 * sy);
+
+          // 5. Completion statement
+          ctx.fillStyle = '#111827';
+          ctx.font = `600 ${11.5 * sy}px "Montserrat", sans-serif`;
+          drawWrappedText(
+            ctx,
+            'for the successful completion of Learning Physical AI: A Sim-to-Real VLA Pipeline with Seeed reBot Arm and NVIDIA Isaac',
+            leftX,
+            349 * sy,
+            376 * sx,
+            18 * sy
+          );
+
+          // 6. Curriculum details
+          ctx.fillStyle = '#5c6468';
+          ctx.font = `400 ${9.6 * sy}px "Montserrat", sans-serif`;
+          drawWrappedText(
+            ctx,
+            'The curriculum covers four hands-on stages — LeRobot teleoperation, Isaac Sim digital-twin synthesis with domain randomization, Isaac GR00T VLA post-training, and real-time Jetson Thor edge deployment — with each participant completing an end-to-end sim-to-real pipeline on physical hardware.',
+            leftX,
+            424 * sy,
+            372 * sx,
+            15.2 * sy
+          );
+
+          // 7. Fixed earned date
+          ctx.fillStyle = '#5c6468';
+          ctx.font = `500 ${10 * sy}px "Montserrat", sans-serif`;
           ctx.fillText(`Date: ${fixedDateStr}`, leftX, 531.805 * sy);
         }
 
@@ -931,8 +986,8 @@
         const nameText = inputName.value.trim() || 'Alex Chen';
         const hasCJK = /[\u4e00-\u9fff]/.test(nameText);
         const nameFontFamily = hasCJK
-          ? '"Noto Sans SC", "JetBrains Mono", sans-serif'
-          : '"JetBrains Mono", "Inter", sans-serif';
+          ? '"Noto Sans SC", "Montserrat", sans-serif'
+          : '"Montserrat", sans-serif';
         const maxNameWidthPx = 306 * sx;
 
         let nameSizePt = 32;

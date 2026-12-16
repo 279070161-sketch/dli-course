@@ -157,6 +157,6 @@ window.COURSE_DATA_ZH = [
     "chapterTitle": "6. 课程结业测试",
     "title": "6.1 结业答题与证书领取",
     "type": "quiz",
-    "content": "# Physical AI 结业测试与官方证书\n\n完成 15 道核心知识点测试，答对 12 题及以上即可领取官方电子结业证书。"
+    "content": "# Physical AI 结业测试与官方证书\n\n完成 15 道核心知识点测试，全部答对（100%）即可领取官方电子结业证书。"
   }
 ];

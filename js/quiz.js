@@ -7,7 +7,7 @@
   const QUIZ_CONFIG = {
     bazaarRegisterUrl: 'https://www.seeedstudio.com/customer/account/create/',
     bazaarLoginUrl: 'https://www.seeedstudio.com/customer/account/login/',
-    passScore: 12, // >= 12 / 15 (80%) to pass
+    passScore: 15, // 15 / 15 (100%) to pass
     storageKey: 'dli_bazaar_account_v1',
     resultStorageKey: 'dli_quiz_last_result_v1',
 
@@ -407,9 +407,9 @@
     zh: {
       badge: '课程结业认证考核',
       title: 'Physical AI 结业测试与官方证书',
-      subtitle: '完成 15 道核心知识点测试，检验你对 Sim-to-Real、Isaac Sim、Cosmos Transfer、GR00T 1.7 及 Jetson TensorRT 部署的掌握程度。答对 12 题及以上（80%）即可立即领取专属官方电子结业证书！',
+      subtitle: '完成 15 道核心知识点测试，检验你对 Sim-to-Real、Isaac Sim、Cosmos Transfer、GR00T 1.7 及 Jetson TensorRT 部署的掌握程度。全部 15 题答对（100%）即可立即领取专属官方电子结业证书！',
       metaQuestions: '15 道单选题',
-      metaPass: '12/15 题通过（80%）',
+      metaPass: '15/15 题通过（100%）',
       metaRetake: '不限重考次数',
       metaCert: 'Seeed & NVIDIA',
       step1Title: '1. 注册 Bazaar 账号',
@@ -417,7 +417,7 @@
       step2Title: '2. 绑定账号并答题',
       step2Desc: '填写注册邮箱与证书姓名，解锁 15 道测试题',
       step3Title: '3. 通过领取证书',
-      step3Desc: '答对 ≥ 12 题即可生成并下载高清结业证书',
+      step3Desc: '全部 15 题答对即可生成并下载高清结业证书',
       registerCardBadge: '第一步 · 新用户引导',
       registerCardTitle: '还没有 Seeed Bazaar 账号？',
       registerCardDesc: '为了将结业证书与你的 Seeed 开发者身份绑定，并便于后续获取 reBot Arm 硬件套件与社区资源，请先前往 Seeed Studio Bazaar 完成免费注册。',
@@ -458,7 +458,7 @@
       scoreLabel: '最终得分',
       accuracyLabel: '正确率',
       statusPass: '考核通过',
-      statusFail: '未通过（需 ≥ 12 题）',
+      statusFail: '未通过（需全部 15 题答对）',
       claimCertBtn: '立即领取官方结业证书',
       retakeBtn: '重新测试',
       reviewTitle: '逐题解析与回顾',
@@ -473,9 +473,9 @@
     en: {
       badge: 'Final Certification Assessment',
       title: 'Physical AI Final Quiz & Official Certificate',
-      subtitle: 'Complete this 15-question assessment covering Sim-to-Real, Isaac Sim, Cosmos Transfer, GR00T 1.7, and Jetson TensorRT deployment. Score 12/15 (80%) or higher to unlock your official Certificate of Completion!',
+      subtitle: 'Complete this 15-question assessment covering Sim-to-Real, Isaac Sim, Cosmos Transfer, GR00T 1.7, and Jetson TensorRT deployment. Answer all 15 questions correctly (100%) to unlock your official Certificate of Completion!',
       metaQuestions: '15 Multiple-Choice Questions',
-      metaPass: '12/15 to Pass (80%)',
+      metaPass: '15/15 to Pass (100%)',
       metaRetake: 'Unlimited Retakes',
       metaCert: 'Seeed & NVIDIA',
       step1Title: '1. Register Bazaar Account',
@@ -483,7 +483,7 @@
       step2Title: '2. Enter Account & Take Quiz',
       step2Desc: 'Enter your registered email & name to unlock the 15 questions',
       step3Title: '3. Pass & Claim Certificate',
-      step3Desc: 'Score ≥ 12/15 to generate & download your HD certificate',
+      step3Desc: 'Score 15/15 (100%) to generate & download your HD certificate',
       registerCardBadge: 'Step 1 · New Learners',
       registerCardTitle: 'New to Seeed Studio Bazaar?',
       registerCardDesc: 'To associate your completion certificate with your Seeed developer identity and access reBot Arm hardware kits and community resources, please register a free Seeed Bazaar account first.',
@@ -524,7 +524,7 @@
       scoreLabel: 'Final Score',
       accuracyLabel: 'Accuracy',
       statusPass: 'PASSED',
-      statusFail: 'NOT PASSED (Need ≥ 12)',
+      statusFail: 'NOT PASSED (Need 15/15)',
       claimCertBtn: 'Claim Official Certificate',
       retakeBtn: 'Retake Quiz',
       reviewTitle: 'Answer Review & Explanations',
