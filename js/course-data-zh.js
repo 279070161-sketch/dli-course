@@ -150,5 +150,13 @@ window.COURSE_DATA_ZH = [
     "title": "5.1 参考资料",
     "file": "05_Reference/01_Reference.md",
     "content": "# 参考资料\n\n- [Hugging Face LeRobot GitHub 仓库](https://github.com/huggingface/lerobot)\n- [Seeed Studio reBot Arm B601-RS 组装套装（带夹爪）](https://www.seeedstudio.com/reBot-Arm-B601-RS-Assembled-Kit-with-Gripper-p-6865.html)\n- [NVIDIA Jetson Thor 平台概览](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/)\n- [NVIDIA Isaac-GR00T GitHub 仓库](https://github.com/NVIDIA/Isaac-GR00T/)\n- [NVIDIA 开发者博客：使用 NVIDIA Isaac Lab 缩小工业机器人装配应用的 Sim-to-Real 差距](https://developer.nvidia.com/blog/bridging-the-sim-to-real-gap-for-industrial-robotic-assembly-applications-using-nvidia-isaac-lab/)\n- [NVIDIA Cosmos3 Transfer](https://research.nvidia.com/labs/cosmos-lab/cosmos3/)\n"
+  },
+  {
+    "id": "6.1",
+    "chapter": 6,
+    "chapterTitle": "6. 课程结业测试",
+    "title": "6.1 结业答题与证书领取",
+    "type": "quiz",
+    "content": "# Physical AI 结业测试与官方证书\n\n完成 15 道核心知识点测试，答对 12 题及以上即可领取官方电子结业证书。"
   }
 ];

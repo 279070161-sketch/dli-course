@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate of Completion | Learning Physical AI - Seeed Studio & NVIDIA</title>
+  <meta name="description"
+    content="Official Certificate of Completion for Learning Physical AI: A Sim-to-Real VLA Pipeline with Seeed reBot Arm and NVIDIA Isaac.">
+  <meta name="author" content="Seeed Studio & NVIDIA">
+  <meta name="theme-color" content="#080b0d">
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Certificate of Learning Physical AI">
+  <meta property="og:description"
+    content="A Sim-to-Real VLA Pipeline with Seeed reBot Arm and NVIDIA Isaac — Official Completion Certificate.">
+  <meta property="og:image" content="image/seeed_logo_c.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Three.js, PDF.js & Confetti -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --nv-green: #8DC31F;
+      --nv-green-bright: #a8eb28;
+      --nv-green-glow: rgba(141, 195, 31, 0.32);
+      --nv-dark-bg: #080b0d;
+      --nv-surface-1: #12171a;
+      --nv-surface-2: #1a2025;
+      --nv-border: #273037;
+      --text-primary: #f0f4f7;
+      --text-secondary: #9ba8b3;
+      --text-muted: #65737e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--nv-dark-bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Uplifting Award Ceremony Stage Background */
+    .ambient-spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 72% 62% at 50% 46%, rgba(141, 195, 31, 0.22) 0%, rgba(212, 175, 55, 0.08) 38%, transparent 72%),
+        radial-gradient(circle at 20% 25%, rgba(246, 211, 101, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 82% 75%, rgba(56, 189, 148, 0.14) 0%, transparent 50%),
+        linear-gradient(165deg, #101b1e 0%, #13211d 48%, #0e161b 100%);
+      transition: filter 0.9s ease;
+    }
+
+    body:not(.is-sealed) .ambient-spotlight {
+      filter: brightness(1.12);
+    }
+
+    /* Soft Rotating Ceremonial Light Rays Behind Stage */
+    .ceremony-rays {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 150vmax;
+      height: 150vmax;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.26;
+      background: repeating-conic-gradient(from 0deg,
+          rgba(141, 195, 31, 0.14) 0deg 8deg,
+          transparent 8deg 22deg,
+          rgba(245, 214, 123, 0.12) 22deg 28deg,
+          transparent 28deg 45deg);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 36%, transparent 64%);
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 36%, transparent 64%);
+      animation: ceremonyRaysSpin 55s linear infinite;
+    }
+
+    @keyframes ceremonyRaysSpin {
+      from {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    #bg-celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Header Navbar — Airy Translucent Glass */
+    .cert-header {
+      height: 60px;
+      background: rgba(14, 24, 24, 0.36);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .brand-link img {
+      height: 23px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .lang-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 36px;
+      padding: 0 0.7rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--nv-border);
+      color: var(--text-primary);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-toggle-btn:hover {
+      background: var(--nv-surface-2);
+      border-color: var(--nv-green);
+      color: var(--nv-green);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--nv-border);
+      color: var(--text-primary);
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--nv-surface-2);
+      border-color: var(--nv-green);
+      color: var(--nv-green);
+    }
+
+    /* Main Container */
+    .cert-main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Pre-Unseal Immersive State: hide floating pill dock via opacity/transform ONLY (zero layout shift) */
+    body.is-sealed .toolbar-dock {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-10px) scale(0.98);
+    }
+
+    /* Sleek Frosted Glass Floating Pill Dock (blends naturally into stage atmosphere) */
+    .toolbar-dock {
+      align-self: center;
+      width: fit-content;
+      max-width: 100%;
+      background: rgba(255, 255, 255, 0.065);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 0.42rem 0.5rem 0.42rem 0.95rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      box-shadow:
+        0 12px 34px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      transition: opacity 0.6s ease 0.25s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, visibility 0.6s ease 0.25s;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .input-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .input-item label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(240, 244, 247, 0.72);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+    }
+
+    .input-item label i {
+      color: var(--nv-green-bright);
+      font-size: 0.78rem;
+    }
+
+    .input-item input {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      color: #ffffff;
+      padding: 0.42rem 0.9rem;
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+      width: 176px;
+      transition: all 0.2s ease;
+    }
+
+    .input-item input::placeholder {
+      color: rgba(240, 244, 247, 0.42);
+    }
+
+    .input-item input:focus {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(141, 195, 31, 0.75);
+      box-shadow: 0 0 0 3px rgba(141, 195, 31, 0.22);
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .action-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #b2f23a 0%, #8dc31f 100%);
+      color: #0b110d;
+      box-shadow: 0 4px 14px rgba(141, 195, 31, 0.28);
+    }
+
+    .btn-emerald:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(141, 195, 31, 0.45);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: rgba(240, 244, 247, 0.92);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(141, 195, 31, 0.6);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       Three.js Physical 3D Stage
+       ========================================================================== */
+    .webgl-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: calc(100vh - 220px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #three-container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    #three-container canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    body:not(.is-sealed) #three-container {
+      cursor: grab;
+    }
+
+    body:not(.is-sealed) #three-container:active {
+      cursor: grabbing;
+    }
+
+    /* Quiet Floating Hint Below the 3D Envelope */
+    .stage-floating-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      font-family: 'JetBrains Mono', 'Noto Sans SC', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(240, 244, 247, 0.58);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .stage-floating-hint .hint-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--nv-green);
+      box-shadow: 0 0 10px var(--nv-green);
+      animation: hintPulse 2s infinite ease-in-out;
+    }
+
+    @keyframes hintPulse {
+
+      0%,
+      100% {
+        opacity: 0.45;
+        transform: scale(0.9);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.25);
+      }
+    }
+
+    .stage-floating-hint.hidden {
+      opacity: 0;
+      transform: translate(-50%, 10px);
+    }
+
+    /* Loading Overlay */
+    .cert-loading-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 11, 13, 0.92);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+      font-size: 0.9rem;
+      z-index: 20;
+      transition: opacity 0.35s ease;
+    }
+
+    .cert-loading-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cert-loading-overlay i {
+      font-size: 1.85rem;
+      color: var(--nv-green);
+    }
+
+    /* Offscreen / Print-Only Crisp 2D Certificate Canvas */
+    #certificate-canvas {
+      display: none;
+    }
+
+    /* Fallback 2D mode if WebGL is unavailable */
+    body.webgl-fallback #three-container,
+    body.webgl-fallback .stage-floating-hint {
+      display: none;
+    }
+
+    body.webgl-fallback #certificate-canvas {
+      display: block;
+      width: 100%;
+      max-width: 1040px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      background: var(--nv-surface-1);
+      border: 1px solid var(--nv-green);
+      color: var(--text-primary);
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .cert-header {
+        padding: 0 1rem;
+      }
+
+      .brand-link span {
+        display: none;
+      }
+
+      .cert-main {
+        padding: 0.85rem;
+      }
+
+      .toolbar-dock {
+        border-radius: 18px;
+        padding: 0.7rem 0.85rem;
+        width: 100%;
+      }
+
+      .dock-divider {
+        display: none;
+      }
+
+      .input-item,
+      .input-item input {
+        width: 100%;
+      }
+
+      .control-group {
+        width: 100%;
+      }
+    }
+
+    /* Print / Save as PDF: Output crisp full-bleed A4 Landscape 2D certificate */
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        margin: 0;
+        padding: 0;
+      }
+
+      .ambient-spotlight,
+      .ceremony-rays,
+      #bg-celebration-canvas,
+      .cert-header,
+      .toolbar-dock,
+      #three-container,
+      .stage-floating-hint,
+      .cert-loading-overlay,
+      .toast {
+        display: none !important;
+      }
+
+      .cert-main,
+      .webgl-stage {
+        max-width: none;
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+        border-radius: 0;
+        overflow: visible;
+      }
+
+      #certificate-canvas {
+        display: block !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        object-fit: contain;
+      }
+    }
+  </style>
+</head>
+
+<body class="is-sealed">
+  <div class="ambient-spotlight" aria-hidden="true"></div>
+  <div class="ceremony-rays" aria-hidden="true"></div>
+  <canvas id="bg-celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Header Navbar -->
+  <header class="cert-header">
+    <a href="index.html" class="brand-link">
+      <img src="image/seeed_logo_w.svg" alt="Seeed Studio Logo">
+      <span id="lbl-brand-title">Learning Physical AI · Official Certificate</span>
+    </a>
+    <div class="header-actions">
+      <button class="lang-toggle-btn" id="lang-toggle-btn" title="Switch Language / 切换中英文">CN</button>
+      <a href="index.html#lesson-6.1" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        <span id="lbl-back-btn">Back to Course</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="cert-main">
+    <!-- Sleek Frosted Glass Floating Pill Dock (Revealed after unseal) -->
+    <section class="toolbar-dock">
+      <div class="control-group">
+        <div class="input-item">
+          <label for="input-name"><i class="fas fa-pen-nib"></i><span id="lbl-name">Recipient Name</span></label>
+          <input type="text" id="input-name" value="Alex Chen" placeholder="Enter your name..." maxlength="48">
+        </div>
+      </div>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <div class="action-btn-group">
+        <button class="btn btn-emerald" id="btn-download-png">
+          <i class="fas fa-download"></i>
+          <span id="lbl-download">Download HD PNG</span>
+        </button>
+        <button class="btn btn-outline" id="btn-print-pdf">
+          <i class="fas fa-print"></i>
+          <span id="lbl-print">Print / PDF</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Full Physical Three.js 3D Unseal & Interactive Gallery Stage -->
+    <section class="webgl-stage">
+      <div class="cert-loading-overlay" id="cert-loading">
+        <i class="fas fa-circle-notch fa-spin"></i>
+        <span id="lbl-loading">Rendering official certificate template...</span>
+      </div>
+      <div id="three-container"></div>
+      <div class="stage-floating-hint" id="stage-floating-hint">
+        <span class="hint-dot"></span>
+        <span id="lbl-unseal-hint">CLICK ENVELOPE TO UNSEAL</span>
+      </div>
+      <canvas id="certificate-canvas"></canvas>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle" style="color: var(--nv-green);"></i>
+    <span id="toast-message">Ready!</span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const PDF_TEMPLATE_URL = 'image/dli-certificate-template.pdf';
+      const PDF_W = 841.89;
+      const PDF_H = 595.276;
+      const RENDER_SCALE = 3;
+
+      // DOM References
+      const inputName = document.getElementById('input-name');
+      const certCanvas = document.getElementById('certificate-canvas');
+      const certLoading = document.getElementById('cert-loading');
+      const threeContainer = document.getElementById('three-container');
+      const stageFloatingHint = document.getElementById('stage-floating-hint');
+      const langToggleBtn = document.getElementById('lang-toggle-btn');
+      const btnDownloadPng = document.getElementById('btn-download-png');
+      const btnPrintPdf = document.getElementById('btn-print-pdf');
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+
+      // Core Runtime State
+      const baseCanvas = document.createElement('canvas');
+      let templateReady = false;
+      let certTexture = null;
+      let certFrontMat = null;
+      let threeRenderer = null;
+      let sealFaceMat = null;
+      let sealTexture = null;
+
+      // URL params & synced course language
+      const urlParams = new URLSearchParams(window.location.search);
+      const savedCourseLang = localStorage.getItem('dli_course_lang');
+      const browserLang = (navigator.language || '').startsWith('zh') ? 'zh' : 'en';
+      let currentLang = (urlParams.get('lang') === 'zh' || urlParams.get('lang') === 'en')
+        ? urlParams.get('lang')
+        : (savedCourseLang || browserLang);
+
+      // Fixed local earned date (YYYY-MM-DD), non-editable
+      function toLocalDateStr(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      let earnedDateObj = new Date();
+      let savedBazaarAccount = null;
+
+      try {
+        const lastResult = JSON.parse(localStorage.getItem('dli_quiz_last_result_v1') || 'null');
+        if (lastResult && lastResult.passed && lastResult.submittedAt) {
+          const parsedDate = new Date(lastResult.submittedAt);
+          if (!isNaN(parsedDate)) earnedDateObj = parsedDate;
+        }
+      } catch (e) { }
+
+      try {
+        savedBazaarAccount = JSON.parse(localStorage.getItem('dli_bazaar_account_v1') || 'null');
+      } catch (e) { }
+
+      const fixedDateStr = toLocalDateStr(earnedDateObj);
+
+      if (urlParams.has('name') && urlParams.get('name').trim()) {
+        inputName.value = urlParams.get('name').trim();
+      } else if (savedBazaarAccount && savedBazaarAccount.name) {
+        inputName.value = savedBazaarAccount.name;
+      }
+
+      // Bilingual Dictionary
+      const DICT = {
+        zh: {
+          pageTitle: '课程结业证书 | Learning Physical AI - Seeed Studio & NVIDIA',
+          brandTitle: '学习具身智能 · 官方结业证书',
+          back: '返回课程',
+          name: '证书姓名',
+          namePlaceholder: '请输入证书显示姓名',
+          download: '下载高清原图',
+          print: '打印 / PDF',
+          copy: '复制链接',
+          loading: '正在渲染官方证书...',
+          loadError: '证书模板加载失败，请刷新重试。',
+          downloaded: '300 DPI 高清证书原图已下载！🎓',
+          copied: '证书分享链接已复制到剪贴板！',
+          copyFail: '复制失败，请手动复制地址栏链接。',
+          toggleText: 'EN',
+          toggleTitle: 'Switch to English',
+          unsealHint: '点击信封启封官方证书'
+        },
+        en: {
+          pageTitle: 'Certificate of Completion | Learning Physical AI - Seeed Studio & NVIDIA',
+          brandTitle: 'Learning Physical AI · Official Certificate',
+          back: 'Back to Course',
+          name: 'Recipient Name',
+          namePlaceholder: 'Enter your name...',
+          download: 'Download HD PNG',
+          print: 'Print / PDF',
+          copy: 'Copy Link',
+          loading: 'Rendering official certificate...',
+          loadError: 'Failed to load certificate template. Please refresh.',
+          downloaded: '300 DPI HD Certificate PNG downloaded! 🎓',
+          copied: 'Shareable certificate link copied!',
+          copyFail: 'Failed to copy link.',
+          toggleText: 'CN',
+          toggleTitle: '切换到中文',
+          unsealHint: 'CLICK ENVELOPE TO UNSEAL'
+        }
+      };
+
+      let uiText = DICT[currentLang] || DICT.en;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3200);
+      }
+
+      function triggerConfetti() {
+        if (typeof confetti !== 'function') return;
+        const colors = ['#8DC31F', '#b7f542', '#f5d67b', '#ffd700', '#ffffff', '#38bdf8'];
+
+        // 1. Wide full-screen center burst
+        confetti({
+          particleCount: 140,
+          spread: 135,
+          startVelocity: 48,
+          ticks: 260,
+          scalar: 1.05,
+          origin: { x: 0.5, y: 0.52 },
+          colors
+        });
+
+        // 2. Left & right full-viewport side cannons
+        setTimeout(() => {
+          confetti({
+            particleCount: 95,
+            angle: 60,
+            spread: 80,
+            startVelocity: 58,
+            ticks: 280,
+            origin: { x: 0.02, y: 0.72 },
+            colors
+          });
+          confetti({
+            particleCount: 95,
+            angle: 120,
+            spread: 80,
+            startVelocity: 58,
+            ticks: 280,
+            origin: { x: 0.98, y: 0.72 },
+            colors
+          });
+        }, 160);
+
+        // 3. Second celebratory wide shower from upper left & upper right
+        setTimeout(() => {
+          confetti({
+            particleCount: 70,
+            angle: 55,
+            spread: 95,
+            startVelocity: 42,
+            ticks: 260,
+            origin: { x: 0.12, y: 0.35 },
+            colors
+          });
+          confetti({
+            particleCount: 70,
+            angle: 125,
+            spread: 95,
+            startVelocity: 42,
+            ticks: 260,
+            origin: { x: 0.88, y: 0.35 },
+            colors
+          });
+        }, 420);
+      }
+
+      // Helper: wrap mixed CJK + Latin text cleanly inside maxWidth (CJK no-line-start punctuation rule)
+      function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+        const rawTokens = text.match(/[A-Za-z0-9\-._]+|\s+|./g) || [];
+        const noStartPunct = /^[。，、：；！？》）」】”’.,;:!?)]$/;
+        const tokens = [];
+        for (let i = 0; i < rawTokens.length; i++) {
+          const tk = rawTokens[i];
+          if (noStartPunct.test(tk) && tokens.length > 0) {
+            tokens[tokens.length - 1] += tk;
+          } else {
+            tokens.push(tk);
+          }
+        }
+
+        let line = '';
+        let cursorY = y;
+
+        for (let i = 0; i < tokens.length; i++) {
+          const token = tokens[i];
+          const testLine = line + token;
+          if (ctx.measureText(testLine).width > maxWidth && line.trim().length > 0) {
+            ctx.fillText(line.trimEnd(), x, cursorY);
+            line = token.trimStart();
+            cursorY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line.trim().length > 0) {
+          ctx.fillText(line.trimEnd(), x, cursorY);
+        }
+      }
+
+      function drawStyledSegments(ctx, segments, startX, baselineY) {
+        let cursorX = startX;
+        segments.forEach(seg => {
+          ctx.font = seg.font;
+          ctx.fillStyle = seg.color;
+          ctx.fillText(seg.text, cursorX, baselineY);
+          cursorX += ctx.measureText(seg.text).width;
+        });
+      }
+
+      // Render Crisp 2D Certificate Canvas (EN or ZH) and push live update to Three.js texture
+      function drawCertificate() {
+        if (!templateReady) return;
+
+        const w = baseCanvas.width;
+        const h = baseCanvas.height;
+        certCanvas.width = w;
+        certCanvas.height = h;
+
+        const ctx = certCanvas.getContext('2d');
+        ctx.drawImage(baseCanvas, 0, 0);
+
+        const sx = w / PDF_W;
+        const sy = h / PDF_H;
+        const leftX = 66.466 * sx;
+        const isZh = currentLang === 'zh';
+
+        ctx.textBaseline = 'alphabetic';
+        ctx.textAlign = 'left';
+
+        if (isZh) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(54 * sx, 84 * sy, 635 * sx, 166 * sy);
+          ctx.fillRect(54 * sx, 326 * sy, 386 * sx, 224 * sy);
+
+          ctx.fillStyle = '#111827';
+          ctx.font = `600 ${16 * sy}px "JetBrains Mono", "Noto Sans SC", sans-serif`;
+          let kx = leftX;
+          ['结', '业', '证', '书'].forEach(ch => {
+            ctx.fillText(ch, kx, 109.75 * sy);
+            kx += ctx.measureText(ch).width + 10 * sx;
+          });
+
+          ctx.fillStyle = '#000000';
+          ctx.font = `900 ${38 * sy}px "Noto Sans SC", "JetBrains Mono", sans-serif`;
+          ctx.fillText('学习具身智能', leftX, 157 * sy);
+
+          const subNormalFont = `700 ${13.8 * sy}px "JetBrains Mono", "Noto Sans SC", sans-serif`;
+          const subHighlightFont = `italic 700 ${14.2 * sy}px "JetBrains Mono", sans-serif`;
+          drawStyledSegments(ctx, [
+            { text: '基于 ', font: subNormalFont, color: '#111827' },
+            { text: 'Seeed reBot Arm', font: subHighlightFont, color: '#8DC31F' },
+            { text: ' 与 ', font: subNormalFont, color: '#111827' },
+            { text: 'NVIDIA Isaac', font: subHighlightFont, color: '#8DC31F' },
+            { text: ' 的 Sim-to-Real VLA 开发链路', font: subNormalFont, color: '#111827' }
+          ], leftX, 195 * sy);
+
+          ctx.fillStyle = '#5c6468';
+          ctx.font = `500 ${10.5 * sy}px "JetBrains Mono", "Noto Sans SC", sans-serif`;
+          ctx.fillText('本证书谨授予', leftX, 234.15 * sy);
+
+          ctx.fillStyle = '#111827';
+          ctx.font = `600 ${11.5 * sy}px "JetBrains Mono", "Noto Sans SC", sans-serif`;
+          drawWrappedText(
+            ctx,
+            '顺利完成《学习具身智能：基于 Seeed reBot Arm 与 NVIDIA Isaac 的 Sim-to-Real VLA 完整开发链路》课程学习与结业考核。',
+            leftX,
+            349 * sy,
+            378 * sx,
+            19 * sy
+          );
+
+          ctx.fillStyle = '#5c6468';
+          ctx.font = `400 ${9.6 * sy}px "JetBrains Mono", "Noto Sans SC", sans-serif`;
+          drawWrappedText(
+            ctx,
+            '课程涵盖四大实战阶段 —— LeRobot 遥操作采集、Isaac Sim 数字孪生合成与域随机化、Isaac GR00T VLA 模型微调，以及 Jetson Thor 边缘实时推理部署，学员已在真实硬件平台上完整跑通端到端 Sim-to-Real 链路。',
+            leftX,
+            426 * sy,
+            365 * sx,
+            16.5 * sy
+          );
+
+          ctx.fillStyle = '#5c6468';
+          ctx.font = `500 ${10 * sy}px "JetBrains Mono", "Noto Sans SC", sans-serif`;
+          ctx.fillText(`颁发日期：${fixedDateStr}`, leftX, 531.805 * sy);
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(64 * sx, 519 * sy, 165 * sx, 20 * sy);
+          ctx.fillStyle = '#5c6468';
+          ctx.font = `500 ${10 * sy}px "JetBrains Mono", monospace`;
+          ctx.fillText(`Date: ${fixedDateStr}`, leftX, 531.805 * sy);
+        }
+
+        // Dynamic Recipient Name right above green underline
+        const nameText = inputName.value.trim() || 'Alex Chen';
+        const hasCJK = /[\u4e00-\u9fff]/.test(nameText);
+        const nameFontFamily = hasCJK
+          ? '"Noto Sans SC", "JetBrains Mono", sans-serif'
+          : '"JetBrains Mono", "Inter", sans-serif';
+        const maxNameWidthPx = 306 * sx;
+
+        let nameSizePt = 32;
+        ctx.fillStyle = '#0f172a';
+        while (nameSizePt > 16) {
+          ctx.font = `700 ${nameSizePt * sy}px ${nameFontFamily}`;
+          if (ctx.measureText(nameText).width <= maxNameWidthPx) break;
+          nameSizePt -= 1.5;
+        }
+
+        ctx.fillText(nameText, leftX, (318.313 - 13) * sy);
+
+        // Hot-update Three.js 3D certificate texture (recreate cleanly once canvas has full HD size)
+        if (certFrontMat && typeof THREE !== 'undefined') {
+          if (!certTexture || certTexture.image !== certCanvas || certTexture._w !== certCanvas.width) {
+            if (certTexture) certTexture.dispose();
+            certTexture = new THREE.CanvasTexture(certCanvas);
+            certTexture.encoding = THREE.sRGBEncoding;
+            certTexture.minFilter = THREE.LinearFilter;
+            certTexture.magFilter = THREE.LinearFilter;
+            certTexture.generateMipmaps = false;
+            if (threeRenderer) {
+              certTexture.anisotropy = threeRenderer.capabilities.getMaxAnisotropy();
+            }
+            certTexture._w = certCanvas.width;
+            certFrontMat.map = certTexture;
+            certFrontMat.emissiveMap = certTexture;
+            certFrontMat.needsUpdate = true;
+          } else {
+            certTexture.needsUpdate = true;
+          }
+        }
+      }
+
+      // Draw refined brushed champagne-gold 3D wax-metal seal ("恭喜" / "Congrats")
+      function updateSealTexture() {
+        if (!sealFaceMat || typeof THREE === 'undefined') return;
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const g = c.getContext('2d');
+
+        // Soft satin champagne-gold metallic face gradient
+        const grad = g.createRadialGradient(200, 185, 25, 256, 256, 270);
+        grad.addColorStop(0, '#f6e4b0');
+        grad.addColorStop(0.45, '#d9b765');
+        grad.addColorStop(0.85, '#b8913d');
+        grad.addColorStop(1, '#9a7428');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 512, 512);
+
+        // Subtle recessed stamp ring
+        g.strokeStyle = 'rgba(110, 78, 18, 0.42)';
+        g.lineWidth = 6;
+        g.beginPath();
+        g.arc(256, 256, 212, 0, Math.PI * 2);
+        g.stroke();
+
+        g.strokeStyle = 'rgba(255, 245, 210, 0.5)';
+        g.lineWidth = 3;
+        g.beginPath();
+        g.arc(256, 256, 204, 0, Math.PI * 2);
+        g.stroke();
+
+        // Stamped deep warm-bronze typography with subtle embossed highlight
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        const fontStr = currentLang === 'zh'
+          ? '800 108px "Noto Sans SC", "JetBrains Mono", sans-serif'
+          : '700 31px "JetBrains Mono", "Inter", sans-serif';
+        const label = currentLang === 'zh' ? '恭喜' : 'CONGRATULATIONS';
+        g.font = fontStr;
+
+        // Subtle bottom highlight for stamped-metal depth
+        g.fillStyle = 'rgba(255, 246, 214, 0.55)';
+        g.fillText(label, 256, 263);
+
+        // Main rich bronze-gold stamped text
+        g.fillStyle = '#5c4110';
+        g.fillText(label, 256, 259);
+
+        if (sealTexture) sealTexture.dispose();
+        sealTexture = new THREE.CanvasTexture(c);
+        sealTexture.encoding = THREE.sRGBEncoding;
+        sealTexture.minFilter = THREE.LinearFilter;
+        sealTexture.magFilter = THREE.LinearFilter;
+        sealTexture.generateMipmaps = false;
+        sealFaceMat.map = sealTexture;
+        sealFaceMat.needsUpdate = true;
+      }
+
+      // Apply Language
+      function applyLanguage(lang) {
+        currentLang = lang === 'zh' ? 'zh' : 'en';
+        uiText = DICT[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = uiText.pageTitle;
+        try { localStorage.setItem('dli_course_lang', currentLang); } catch (e) { }
+
+        document.getElementById('lbl-brand-title').textContent = uiText.brandTitle;
+        document.getElementById('lbl-back-btn').textContent = uiText.back;
+        document.getElementById('lbl-name').textContent = uiText.name;
+        inputName.placeholder = uiText.namePlaceholder;
+        document.getElementById('lbl-download').textContent = uiText.download;
+        document.getElementById('lbl-print').textContent = uiText.print;
+        document.getElementById('lbl-loading').textContent = uiText.loading;
+        document.getElementById('lbl-unseal-hint').textContent = uiText.unsealHint;
+
+        if (langToggleBtn) {
+          langToggleBtn.textContent = uiText.toggleText;
+          langToggleBtn.title = uiText.toggleTitle;
+        }
+
+        updateSealTexture();
+        if (templateReady) drawCertificate();
+      }
+
+      // ========================================================================
+      // Three.js Physical 3D Envelope Unseal & Spring-Damped Interactive Gallery
+      // ========================================================================
+      function initThreeScene() {
+        if (typeof THREE === 'undefined') {
+          document.body.classList.add('webgl-fallback');
+          document.body.classList.remove('is-sealed');
+          return;
+        }
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            antialias: true,
+            alpha: true,
+            powerPreference: 'high-performance'
+          });
+        } catch (err) {
+          document.body.classList.add('webgl-fallback');
+          document.body.classList.remove('is-sealed');
+          return;
+        }
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 0.86;
+        threeRenderer = renderer;
+        threeContainer.appendChild(renderer.domElement);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 100);
+        camera.position.set(0, 0, 8.8);
+
+        // Soft Museum-Grade Lighting Rig (prevents white-paper hotspot blowout when certificate comes forward)
+        const ambientLight = new THREE.AmbientLight(0xfffdf8, 0.58);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.DirectionalLight(0xfffaf0, 0.36);
+        keyLight.position.set(2.8, 4.2, 6.8);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0x8dc31f, 0.42);
+        rimLight.position.set(-4.5, 3.0, -3.5);
+        scene.add(rimLight);
+
+        // Wide, gentle cursor-following gallery light (no hot center glare on white paper)
+        const cursorLight = new THREE.PointLight(0xe8ffb8, 0.18, 18, 1.5);
+        cursorLight.position.set(0, 0.6, 5.8);
+        scene.add(cursorLight);
+
+        // Root interactive rig (spring-damped rotation)
+        const rigGroup = new THREE.Group();
+        scene.add(rigGroup);
+
+        // Frosted sandblasted micro-grain bump + pearlescent sheen roughness maps (light-gray frosted shimmer)
+        function createFrostedShimmerMaps() {
+          const size = 512;
+          const bump = document.createElement('canvas');
+          bump.width = size;
+          bump.height = size;
+          const bg = bump.getContext('2d');
+          const bImg = bg.createImageData(size, size);
+
+          const rough = document.createElement('canvas');
+          rough.width = size;
+          rough.height = size;
+          const rg = rough.getContext('2d');
+          const rImg = rg.createImageData(size, size);
+
+          for (let i = 0; i < bImg.data.length; i += 4) {
+            // Ultra-fine silky bead-blasted micro-grain (subtle, smooth, never coarse)
+            const n = Math.random();
+            const bv = Math.max(0, Math.min(255, Math.round(128 + (n - 0.5) * 24)));
+            bImg.data[i] = bv;
+            bImg.data[i + 1] = bv;
+            bImg.data[i + 2] = bv;
+            bImg.data[i + 3] = 255;
+
+            // Delicate silky pearlescent satin sheen variation
+            const rv = n > 0.90
+              ? Math.round(78 + Math.random() * 24)
+              : Math.round(118 + Math.random() * 28);
+            rImg.data[i] = rv;
+            rImg.data[i + 1] = rv;
+            rImg.data[i + 2] = rv;
+            rImg.data[i + 3] = 255;
+          }
+          bg.putImageData(bImg, 0, 0);
+          rg.putImageData(rImg, 0, 0);
+
+          const bumpTex = new THREE.CanvasTexture(bump);
+          bumpTex.wrapS = THREE.RepeatWrapping;
+          bumpTex.wrapT = THREE.RepeatWrapping;
+          bumpTex.repeat.set(12, 8.5);
+
+          const roughTex = new THREE.CanvasTexture(rough);
+          roughTex.wrapS = THREE.RepeatWrapping;
+          roughTex.wrapT = THREE.RepeatWrapping;
+          roughTex.repeat.set(12, 8.5);
+
+          return { bumpTex, roughTex };
+        }
+
+        // Minimalist matte architectural light-gray cardstock front texture with crisp official logos
+        function createEnvelopeFrontTexture() {
+          const w = 1400, h = 990;
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const g = c.getContext('2d');
+
+          const baseGrad = g.createLinearGradient(0, 0, 0, h);
+          baseGrad.addColorStop(0, '#dcdfe3');
+          baseGrad.addColorStop(1, '#cfd4da');
+          g.fillStyle = baseGrad;
+          g.fillRect(0, 0, w, h);
+
+          const tex = new THREE.CanvasTexture(c);
+          tex.encoding = THREE.sRGBEncoding;
+          tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+          // Load crisp official Seeed Studio + NVIDIA Elite Partner logos side-by-side at bottom center
+          const seeedImg = new Image();
+          const nvImg = new Image();
+          let loadedCount = 0;
+
+          function drawLogosIfReady() {
+            loadedCount++;
+            if (loadedCount < 2) return;
+
+            const seeedH = 38;
+            const seeedW = Math.round((seeedImg.naturalWidth / seeedImg.naturalHeight) * seeedH);
+            const nvH = 54;
+            const nvW = Math.round((nvImg.naturalWidth / nvImg.naturalHeight) * nvH);
+            const gap = 42;
+            const totalW = seeedW + gap + nvW;
+            const startX = (w - totalW) / 2;
+            const centerY = h - 98;
+
+            g.save();
+            g.globalAlpha = 0.88;
+            g.drawImage(seeedImg, startX, centerY - seeedH / 2, seeedW, seeedH);
+
+            // Multiply blend so white background of NVIDIA badge integrates seamlessly into matte light-gray paper
+            g.globalCompositeOperation = 'multiply';
+            g.drawImage(nvImg, startX + seeedW + gap, centerY - nvH / 2, nvW, nvH);
+            g.restore();
+
+            tex.needsUpdate = true;
+          }
+
+          seeedImg.onload = drawLogosIfReady;
+          nvImg.onload = drawLogosIfReady;
+          seeedImg.src = 'image/seeed_logo_c.svg';
+          nvImg.src = 'image/nvidia-elite-partner.png';
+
+          return tex;
+        }
+
+        const frostedMaps = createFrostedShimmerMaps();
+        const envFrontTex = createEnvelopeFrontTexture();
+
+        const envFrontMat = new THREE.MeshStandardMaterial({
+          map: envFrontTex,
+          roughness: 0.64,
+          roughnessMap: frostedMaps.roughTex,
+          metalness: 0.32,
+          bumpMap: frostedMaps.bumpTex,
+          bumpScale: 0.0045,
+          side: THREE.FrontSide,
+          transparent: false,
+          opacity: 1
+        });
+
+        // Slightly deeper frosted pearl light-gray on the top flap for crisp metallic-satin 3D contrast
+        const envMat = new THREE.MeshStandardMaterial({
+          color: 0xcbd2da,
+          roughness: 0.62,
+          roughnessMap: frostedMaps.roughTex,
+          metalness: 0.34,
+          bumpMap: frostedMaps.bumpTex,
+          bumpScale: 0.0045,
+          side: THREE.DoubleSide,
+          transparent: false,
+          opacity: 1
+        });
+
+        // Solid cool light-slate interior lining (clearly opaque against dark stage when flap opens!)
+        const envInnerMat = new THREE.MeshStandardMaterial({
+          color: 0xb2bac4,
+          roughness: 0.72,
+          metalness: 0.18,
+          bumpMap: frostedMaps.bumpTex,
+          bumpScale: 0.004,
+          side: THREE.DoubleSide,
+          transparent: false,
+          opacity: 1
+        });
+
+        const greenTrimMat = new THREE.MeshStandardMaterial({
+          color: 0xe3c26f,
+          emissive: 0x6b4e12,
+          emissiveIntensity: 0.18,
+          roughness: 0.28,
+          metalness: 0.85,
+          transparent: true,
+          opacity: 1
+        });
+
+        // Dimensions (A4 Landscape ratio 1.4142)
+        const ENV_W = 5.36;
+        const ENV_H = 3.79;
+        const CERT_W = 5.08;
+        const CERT_H = 3.59;
+
+        // 1. Envelope Assembly
+        const envelopeGroup = new THREE.Group();
+        rigGroup.add(envelopeGroup);
+
+        // Back wall of envelope (slim realistic envelope profile: -0.085 to +0.035)
+        const envBack = new THREE.Mesh(new THREE.PlaneGeometry(ENV_W, ENV_H + 0.02), envInnerMat);
+        envBack.position.set(0, 0.01, -0.085);
+        envelopeGroup.add(envBack);
+
+        // Front pocket of envelope (normalized UV plane-mapped with crisp logos)
+        const frontShape = new THREE.Shape();
+        frontShape.moveTo(-ENV_W / 2, -ENV_H / 2);
+        frontShape.lineTo(ENV_W / 2, -ENV_H / 2);
+        frontShape.lineTo(ENV_W / 2, ENV_H / 2);
+        frontShape.lineTo(0, ENV_H / 2 - 0.55);
+        frontShape.lineTo(-ENV_W / 2, ENV_H / 2);
+        frontShape.closePath();
+
+        const envFrontGeo = new THREE.ShapeGeometry(frontShape);
+        const uvAttr = envFrontGeo.attributes.uv;
+        const posAttrFront = envFrontGeo.attributes.position;
+        for (let i = 0; i < posAttrFront.count; i++) {
+          const u = (posAttrFront.getX(i) + ENV_W / 2) / ENV_W;
+          const v = (posAttrFront.getY(i) + ENV_H / 2) / ENV_H;
+          uvAttr.setXY(i, u, v);
+        }
+        uvAttr.needsUpdate = true;
+
+        const envFront = new THREE.Mesh(envFrontGeo, envFrontMat);
+        envFront.position.z = 0.035;
+        envelopeGroup.add(envFront);
+
+        // Subtle cool-gray hairline trim along outer edges
+        const envTrimPts = [
+          new THREE.Vector3(-ENV_W / 2, ENV_H / 2, 0.038),
+          new THREE.Vector3(-ENV_W / 2, -ENV_H / 2, 0.038),
+          new THREE.Vector3(ENV_W / 2, -ENV_H / 2, 0.038),
+          new THREE.Vector3(ENV_W / 2, ENV_H / 2, 0.038)
+        ];
+        const envEdgeGeo = new THREE.BufferGeometry().setFromPoints(envTrimPts);
+        const envEdgeMat = new THREE.LineBasicMaterial({ color: 0xa5aeb8, transparent: true, opacity: 0.72 });
+        const envWire = new THREE.Line(envEdgeGeo, envEdgeMat);
+        envelopeGroup.add(envWire);
+
+        // Hinged Top Triangular Flap (single clean DoubleSide sheet — zero double-plane gap during flip!)
+        const flapPivot = new THREE.Group();
+        flapPivot.position.set(0, ENV_H / 2, 0.039);
+        envelopeGroup.add(flapPivot);
+
+        const flapShape = new THREE.Shape();
+        flapShape.moveTo(-ENV_W / 2, 0.012);
+        flapShape.lineTo(ENV_W / 2, 0.012);
+        flapShape.lineTo(0, -ENV_H * 0.54);
+        flapShape.closePath();
+
+        const flapMesh = new THREE.Mesh(new THREE.ShapeGeometry(flapShape), envMat);
+        flapPivot.add(flapMesh);
+
+        // Clean paper crease shadow edge on triangular flap
+        const flapLinePts = [
+          new THREE.Vector3(-ENV_W / 2, 0, 0.004),
+          new THREE.Vector3(0, -ENV_H * 0.54, 0.004),
+          new THREE.Vector3(ENV_W / 2, 0, 0.004)
+        ];
+        const flapLineGeo = new THREE.BufferGeometry().setFromPoints(flapLinePts);
+        const flapLineMat = new THREE.LineBasicMaterial({ color: 0x9aa4af, transparent: true, opacity: 0.85 });
+        const flapLine = new THREE.Line(flapLineGeo, flapLineMat);
+        flapPivot.add(flapLine);
+
+        // Brushed Champagne-Gold 3D Wax-Metal Seal sitting right at the tip of the flap
+        const sealGroup = new THREE.Group();
+        sealGroup.position.set(0, -ENV_H * 0.50, 0.045);
+        flapPivot.add(sealGroup);
+
+        const sealBodyGeo = new THREE.CylinderGeometry(0.45, 0.48, 0.078, 64);
+        sealBodyGeo.rotateX(Math.PI / 2);
+        const sealBodyMat = new THREE.MeshStandardMaterial({
+          color: 0xd2ae56,
+          roughness: 0.3,
+          metalness: 0.82,
+          transparent: true,
+          opacity: 1
+        });
+        const sealBody = new THREE.Mesh(sealBodyGeo, sealBodyMat);
+        sealGroup.add(sealBody);
+
+        const sealRingGeo = new THREE.TorusGeometry(0.445, 0.018, 18, 64);
+        const sealRing = new THREE.Mesh(sealRingGeo, greenTrimMat);
+        sealRing.position.z = 0.034;
+        sealGroup.add(sealRing);
+
+        sealFaceMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 1 });
+        const sealFace = new THREE.Mesh(new THREE.CircleGeometry(0.425, 64), sealFaceMat);
+        sealFace.position.z = 0.042;
+        sealGroup.add(sealFace);
+        updateSealTexture();
+
+        // 2. 3D Official Certificate Mesh (tucked cleanly inside [-0.085, +0.035] slim slot)
+        const certGroup = new THREE.Group();
+        certGroup.position.set(0, -0.12, -0.03);
+        certGroup.scale.set(0.92, 0.92, 1);
+        rigGroup.add(certGroup);
+
+        // Procedural fine cotton archival paper texture (subtle tooth + organic micro-fibers)
+        function createCottonPaperTextures() {
+          const size = 512;
+          const bumpCanvas = document.createElement('canvas');
+          bumpCanvas.width = size;
+          bumpCanvas.height = size;
+          const bg = bumpCanvas.getContext('2d');
+          const img = bg.createImageData(size, size);
+
+          // Fine cotton paper tooth
+          for (let y = 0; y < size; y++) {
+            for (let x = 0; x < size; x++) {
+              const i = (y * size + x) * 4;
+              // Soft laid horizontal grain + organic speckle
+              const laid = Math.sin(y * 0.65) * 4.5;
+              const tooth = (Math.random() - 0.5) * 26;
+              const v = Math.max(0, Math.min(255, Math.round(128 + laid + tooth)));
+              img.data[i] = v;
+              img.data[i + 1] = v;
+              img.data[i + 2] = v;
+              img.data[i + 3] = 255;
+            }
+          }
+          bg.putImageData(img, 0, 0);
+
+          // Delicate random cotton micro-fibers
+          bg.strokeStyle = 'rgba(165, 165, 165, 0.28)';
+          bg.lineWidth = 0.8;
+          for (let f = 0; f < 180; f++) {
+            const fx = Math.random() * size;
+            const fy = Math.random() * size;
+            const len = 5 + Math.random() * 14;
+            const ang = Math.random() * Math.PI * 2;
+            bg.beginPath();
+            bg.moveTo(fx, fy);
+            bg.lineTo(fx + Math.cos(ang) * len, fy + Math.sin(ang) * len);
+            bg.stroke();
+          }
+
+          const bumpTex = new THREE.CanvasTexture(bumpCanvas);
+          bumpTex.wrapS = THREE.RepeatWrapping;
+          bumpTex.wrapT = THREE.RepeatWrapping;
+          bumpTex.repeat.set(4, 3);
+
+          // Matching roughness variation map (matte 0.78 - 0.94 range)
+          const roughCanvas = document.createElement('canvas');
+          roughCanvas.width = size;
+          roughCanvas.height = size;
+          const rg = roughCanvas.getContext('2d');
+          rg.fillStyle = '#dcdcdc';
+          rg.fillRect(0, 0, size, size);
+          rg.globalAlpha = 0.25;
+          rg.drawImage(bumpCanvas, 0, 0);
+
+          const roughTex = new THREE.CanvasTexture(roughCanvas);
+          roughTex.wrapS = THREE.RepeatWrapping;
+          roughTex.wrapT = THREE.RepeatWrapping;
+          roughTex.repeat.set(4, 3);
+
+          return { bumpTex, roughTex };
+        }
+
+        const cottonPaper = createCottonPaperTextures();
+
+        const certPlaneGeo = new THREE.PlaneGeometry(CERT_W, CERT_H);
+        certFrontMat = new THREE.MeshStandardMaterial({
+          color: 0xeae9e4,
+          emissive: 0x000000,
+          emissiveIntensity: 0,
+          roughness: 0.94,
+          roughnessMap: cottonPaper.roughTex,
+          bumpMap: cottonPaper.bumpTex,
+          bumpScale: 0.014,
+          metalness: 0.0
+        });
+        const certFrontMesh = new THREE.Mesh(certPlaneGeo, certFrontMat);
+        certFrontMesh.position.z = 0.011;
+        certGroup.add(certFrontMesh);
+
+        // Refined light brushed-silver bezel plate (no dark black top bar peeking inside envelope!)
+        const certFrameGeo = new THREE.BoxGeometry(CERT_W + 0.1, CERT_H + 0.1, 0.018);
+        const certFrameMat = new THREE.MeshStandardMaterial({
+          color: 0xd0d6dc,
+          roughness: 0.36,
+          metalness: 0.55
+        });
+        const certFrameMesh = new THREE.Mesh(certFrameGeo, certFrameMat);
+        certGroup.add(certFrameMesh);
+
+        // Fine luminous green perimeter rim on the certificate frame
+        const certRimGeo = new THREE.EdgesGeometry(certFrameGeo);
+        const certRimMat = new THREE.LineBasicMaterial({ color: 0x8dc31f, transparent: true, opacity: 0.38 });
+        certGroup.add(new THREE.LineSegments(certRimGeo, certRimMat));
+
+        // 3. WebGL 3D Seal-Break Particle Burst
+        const PARTICLE_COUNT = 120;
+        const pPositions = new Float32Array(PARTICLE_COUNT * 3);
+        const pVelocities = [];
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          pPositions[i * 3] = 0;
+          pPositions[i * 3 + 1] = 0;
+          pPositions[i * 3 + 2] = 0.15;
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.2 + Math.random() * 3.8;
+          pVelocities.push({
+            x: Math.cos(angle) * speed,
+            y: Math.sin(angle) * speed + 0.8,
+            z: (Math.random() - 0.1) * 2.4
+          });
+        }
+        const particleGeo = new THREE.BufferGeometry();
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+        // Soft circular metallic gold particle sprite (NormalBlending so gold stays rich gold against light-gray envelope!)
+        const goldDotCanvas = document.createElement('canvas');
+        goldDotCanvas.width = 64;
+        goldDotCanvas.height = 64;
+        const gdg = goldDotCanvas.getContext('2d');
+        const gdGrad = gdg.createRadialGradient(32, 32, 4, 32, 32, 30);
+        gdGrad.addColorStop(0, 'rgba(255, 224, 120, 1)');
+        gdGrad.addColorStop(0.5, 'rgba(214, 162, 48, 0.95)');
+        gdGrad.addColorStop(1, 'rgba(180, 125, 24, 0)');
+        gdg.fillStyle = gdGrad;
+        gdg.fillRect(0, 0, 64, 64);
+        const goldDotTex = new THREE.CanvasTexture(goldDotCanvas);
+
+        const particleMat = new THREE.PointsMaterial({
+          map: goldDotTex,
+          color: 0xffd25a,
+          size: 0.11,
+          transparent: true,
+          opacity: 0,
+          blending: THREE.NormalBlending,
+          depthWrite: false
+        });
+        const particles = new THREE.Points(particleGeo, particleMat);
+        rigGroup.add(particles);
+
+        // Physics & Choreography State
+        let phase = 'sealed'; // 'sealed' | 'unsealing' | 'revealed'
+        let unsealTime = 0;
+        let confettiFired = false;
+
+        // Spring-damped rotation state (natural physical inertia!)
+        const rot = { x: 0, y: 0, vx: 0, vy: 0, targetX: 0, targetY: 0 };
+        const pointer = { x: 0, y: 0, dragging: false, lastX: 0, lastY: 0, dragX: 0, dragY: 0 };
+
+        function triggerUnseal() {
+          if (phase !== 'sealed' || !templateReady) return;
+          phase = 'unsealing';
+          unsealTime = 0;
+          confettiFired = false;
+          stageFloatingHint.classList.add('hidden');
+
+          // Activate particle burst at seal location
+          const posAttr = particleGeo.attributes.position;
+          for (let i = 0; i < PARTICLE_COUNT; i++) {
+            posAttr.setXYZ(i, (Math.random() - 0.5) * 0.3, (Math.random() - 0.5) * 0.3, 0.14);
+          }
+          posAttr.needsUpdate = true;
+          particleMat.opacity = 1;
+        }
+
+        // Pointer interactions (hover spring tilt + click-to-unseal + drag-to-inspect)
+        const domEl = renderer.domElement;
+
+        domEl.addEventListener('pointerdown', (e) => {
+          if (phase === 'sealed') {
+            triggerUnseal();
+            return;
+          }
+          pointer.dragging = true;
+          pointer.lastX = e.clientX;
+          pointer.lastY = e.clientY;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          const rect = threeContainer.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+          pointer.x = Math.max(-1, Math.min(1, nx));
+          pointer.y = Math.max(-1, Math.min(1, ny));
+
+          if (pointer.dragging && phase === 'revealed') {
+            const dx = (e.clientX - pointer.lastX) * 0.0055;
+            const dy = (e.clientY - pointer.lastY) * 0.0055;
+            pointer.dragY = Math.max(-0.55, Math.min(0.55, pointer.dragY + dx));
+            pointer.dragX = Math.max(-0.35, Math.min(0.35, pointer.dragX + dy));
+            pointer.lastX = e.clientX;
+            pointer.lastY = e.clientY;
+          }
+        }, { passive: true });
+
+        window.addEventListener('pointerup', () => {
+          pointer.dragging = false;
+        });
+
+        // Responsive sizing (skip redundant setSize calls to prevent WebGL buffer clears)
+        let lastCanvasW = 0;
+        let lastCanvasH = 0;
+        function resize() {
+          const rect = threeContainer.getBoundingClientRect();
+          const w = Math.max(300, Math.round(rect.width));
+          const h = Math.max(260, Math.round(rect.height));
+          if (w === lastCanvasW && h === lastCanvasH) return;
+          lastCanvasW = w;
+          lastCanvasH = h;
+          camera.aspect = w / h;
+          // Auto-fit camera distance so certificate always fills nicely on both wide desktop and mobile
+          const fovRad = THREE.MathUtils.degToRad(camera.fov);
+          const fitH = 4.65 / (2 * Math.tan(fovRad / 2));
+          const fitW = (6.1 / camera.aspect) / (2 * Math.tan(fovRad / 2));
+          camera.position.z = Math.max(fitH, fitW, 7.6);
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, true);
+          renderer.render(scene, camera);
+        }
+
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        if (window.ResizeObserver) {
+          new ResizeObserver(resize).observe(threeContainer);
+        }
+
+        // Smooth easing helpers
+        function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+        function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+        function easeOutBack(t) {
+          const c1 = 1.35;
+          const c3 = c1 + 1;
+          return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+        }
+
+        // Animation Loop (Spring Physics + Unseal Choreography)
+        let lastTime = performance.now();
+        function animate(now) {
+          requestAnimationFrame(animate);
+          const dt = Math.min(0.05, (now - lastTime) / 1000);
+          lastTime = now;
+          const elapsed = now / 1000;
+
+          // Smooth cursor spotlight follow
+          cursorLight.position.x += (pointer.x * 3.8 - cursorLight.position.x) * 0.08;
+          cursorLight.position.y += (pointer.y * 2.6 - cursorLight.position.y) * 0.08;
+
+          // Spring-damped target tilt
+          if (pointer.dragging && phase === 'revealed') {
+            rot.targetX = pointer.dragX;
+            rot.targetY = pointer.dragY;
+          } else {
+            // Gently spring drag offset back to 0 when released
+            pointer.dragX *= Math.pow(0.04, dt);
+            pointer.dragY *= Math.pow(0.04, dt);
+            const tiltAmp = phase === 'sealed' ? 0.16 : 0.11;
+            rot.targetX = -pointer.y * tiltAmp + pointer.dragX;
+            rot.targetY = pointer.x * tiltAmp + pointer.dragY;
+          }
+
+          // Second-order spring physics (stiffness + damping)
+          const stiffness = 36;
+          const damping = 9.5;
+          rot.vx += ((rot.targetX - rot.x) * stiffness - rot.vx * damping) * dt;
+          rot.vy += ((rot.targetY - rot.y) * stiffness - rot.vy * damping) * dt;
+          rot.x += rot.vx * dt;
+          rot.y += rot.vy * dt;
+
+          rigGroup.rotation.x = rot.x;
+          rigGroup.rotation.y = rot.y;
+          rigGroup.position.y = 0;
+
+          if (phase === 'sealed') {
+            // Gentle breathing pulse on the 3D seal
+            const pulse = 1 + Math.sin(elapsed * 3.0) * 0.035;
+            sealGroup.scale.set(pulse, pulse, 1);
+            greenTrimMat.emissiveIntensity = 0.35 + Math.sin(elapsed * 3.0) * 0.2;
+          } else if (phase === 'unsealing') {
+            unsealTime += dt;
+
+            // 1) Seal breaks & bursts (0.0s -> 0.25s)
+            const tSeal = Math.min(1, unsealTime / 0.24);
+            const sealScale = tSeal < 0.35 ? 1 - tSeal * 0.45 : Math.max(0, 1 - (tSeal - 0.35) / 0.65);
+            sealGroup.scale.set(sealScale, sealScale, sealScale);
+            if (tSeal >= 1) sealGroup.visible = false;
+
+            // Update 3D burst particles
+            if (particleMat.opacity > 0.01) {
+              const posAttr = particleGeo.attributes.position;
+              for (let i = 0; i < PARTICLE_COUNT; i++) {
+                const v = pVelocities[i];
+                v.y -= 3.2 * dt; // gravity
+                v.x *= Math.pow(0.35, dt);
+                v.z *= Math.pow(0.35, dt);
+                posAttr.setXYZ(
+                  i,
+                  posAttr.getX(i) + v.x * dt,
+                  posAttr.getY(i) + v.y * dt,
+                  posAttr.getZ(i) + v.z * dt
+                );
+              }
+              posAttr.needsUpdate = true;
+              particleMat.opacity = Math.max(0, 1 - unsealTime / 1.15);
+            }
+
+            // 2) Hinged 3D flap swings forward-and-up smoothly (0.14s -> 0.76s)
+            //    While flap is horizontal/pointing up (above cert top edge y=1.53), hinge shifts cleanly to back (-0.135)
+            const tFlap = Math.max(0, Math.min(1, (unsealTime - 0.14) / 0.62));
+            const flapEased = easeInOutCubic(tFlap);
+            flapPivot.rotation.x = -Math.PI * 1.08 * flapEased;
+            const tHinge = Math.max(0, Math.min(1, (tFlap - 0.42) / 0.28));
+            flapPivot.position.z = 0.039 + (-0.085 - 0.039) * easeInOutCubic(tHinge);
+
+            // 3) Strictly AFTER flap finishes opening (0.80s -> 1.52s), pure Y-axis extraction:
+            //    Certificate stays at z = -0.05 (between envBack -0.14 and envFront +0.08) until envelope clears below!
+            const tExtract = Math.max(0, Math.min(1, (unsealTime - 0.80) / 0.72));
+            const extractEased = easeInOutCubic(tExtract);
+
+            // Envelope glides cleanly downward and fades out (only enable transparency once fade begins)
+            envelopeGroup.position.y = -4.9 * extractEased;
+            const tEnvFade = Math.max(0, Math.min(1, (unsealTime - 1.18) / 0.42));
+            const envOpacity = Math.max(0, 1 - easeInOutCubic(tEnvFade));
+            if (tEnvFade > 0 && !envMat.transparent) {
+              envMat.transparent = true;
+              envFrontMat.transparent = true;
+              envInnerMat.transparent = true;
+              envMat.needsUpdate = true;
+              envFrontMat.needsUpdate = true;
+              envInnerMat.needsUpdate = true;
+            }
+            envMat.opacity = envOpacity;
+            envFrontMat.opacity = envOpacity;
+            envInnerMat.opacity = envOpacity;
+            envEdgeMat.opacity = envOpacity * 0.65;
+            flapLineMat.opacity = envOpacity * 0.72;
+
+            // 4) Strictly AFTER envelope has cleared below certificate (1.42s -> 2.02s), glide certificate forward to hero center
+            const tHero = Math.max(0, Math.min(1, (unsealTime - 1.42) / 0.60));
+            const heroEased = easeOutCubic(tHero);
+
+            const riseY = -0.12 + 0.42 * extractEased;
+            const certY = riseY * (1 - heroEased);
+            const certZ = -0.03 + 0.98 * heroEased;
+            const certScale = 0.92 + 0.08 * heroEased;
+            certGroup.position.set(0, certY, certZ);
+            certGroup.scale.set(certScale, certScale, 1);
+
+            // Reveal toolbar & celebrate once certificate emerges cleanly
+            if (unsealTime > 1.25 && !confettiFired) {
+              confettiFired = true;
+              document.body.classList.remove('is-sealed');
+              triggerConfetti();
+            }
+
+            if (unsealTime >= 2.08) {
+              phase = 'revealed';
+              envelopeGroup.visible = false;
+              particles.visible = false;
+              certGroup.position.set(0, 0, 0.95);
+              certGroup.scale.set(1, 1, 1);
+            }
+          }
+
+          renderer.render(scene, camera);
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      // Download 300 DPI Pure Flat Original PNG
+      btnDownloadPng.addEventListener('click', () => {
+        if (!templateReady) return;
+        drawCertificate();
+        const dataUrl = certCanvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        const cleanName = (inputName.value.trim() || 'Certificate').replace(/[^a-zA-Z0-9_\u4e00-\u9fa5]/g, '_');
+        link.download = `Learning_Physical_AI_Certificate_${cleanName}.png`;
+        link.href = dataUrl;
+        link.click();
+        showToast(uiText.downloaded);
+        triggerConfetti();
+      });
+
+      // Print / Export PDF
+      btnPrintPdf.addEventListener('click', () => {
+        window.print();
+      });
+
+      // Language Toggle & Live Name Input
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', () => {
+          applyLanguage(currentLang === 'en' ? 'zh' : 'en');
+        });
+      }
+
+      inputName.addEventListener('input', () => {
+        drawCertificate();
+      });
+
+      // Load & Render Official DLI PDF Template
+      async function initPdfTemplate() {
+        try {
+          const workerBlob = new Blob(
+            ["importScripts('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js');"],
+            { type: 'application/javascript' }
+          );
+          pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(workerBlob);
+
+          const pdf = await pdfjsLib.getDocument(PDF_TEMPLATE_URL).promise;
+          const page = await pdf.getPage(1);
+          const viewport = page.getViewport({ scale: RENDER_SCALE });
+
+          baseCanvas.width = Math.round(viewport.width);
+          baseCanvas.height = Math.round(viewport.height);
+          const baseCtx = baseCanvas.getContext('2d');
+          baseCtx.fillStyle = '#ffffff';
+          baseCtx.fillRect(0, 0, baseCanvas.width, baseCanvas.height);
+
+          await page.render({ canvasContext: baseCtx, viewport }).promise;
+
+          if (document.fonts && document.fonts.ready) {
+            await Promise.race([
+              document.fonts.ready,
+              new Promise(resolve => setTimeout(resolve, 1500))
+            ]);
+          }
+
+          templateReady = true;
+          updateSealTexture();
+          drawCertificate();
+          certLoading.classList.add('hidden');
+        } catch (err) {
+          console.error('Certificate PDF render error:', err);
+          document.getElementById('lbl-loading').textContent = uiText.loadError;
+        }
+      }
+
+      // Uplifting Award Ceremony Rising Bokeh & Golden-Emerald Starlight Background
+      function initCelebrationBg() {
+        const canvas = document.getElementById('bg-celebration-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0;
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        // Warm champagne gold, Seeed emerald, and soft starlight palette
+        const COLORS = [
+          [245, 214, 123], // warm gold
+          [168, 235, 40],  // Seeed bright emerald
+          [141, 195, 31],  // Seeed green
+          [255, 248, 220]  // warm starlight
+        ];
+
+        const motes = Array.from({ length: 58 }, (_, i) => {
+          const isBokeh = i < 16;
+          const col = COLORS[i % COLORS.length];
+          return {
+            x: Math.random() * (w || 1400),
+            y: Math.random() * (h || 900),
+            r: isBokeh ? (18 + Math.random() * 38) : (1.2 + Math.random() * 2.8),
+            vy: isBokeh ? -(0.18 + Math.random() * 0.25) : -(0.35 + Math.random() * 0.65),
+            vx: (Math.random() - 0.5) * 0.22,
+            phase: Math.random() * Math.PI * 2,
+            twinkleSpeed: 0.8 + Math.random() * 1.6,
+            baseAlpha: isBokeh ? (0.045 + Math.random() * 0.055) : (0.28 + Math.random() * 0.45),
+            isBokeh,
+            col
+          };
+        });
+
+        function frame(now) {
+          requestAnimationFrame(frame);
+          const t = now / 1000;
+          ctx.clearRect(0, 0, w, h);
+
+          const boost = document.body.classList.contains('is-sealed') ? 1.0 : 1.35;
+
+          for (let i = 0; i < motes.length; i++) {
+            const m = motes[i];
+            m.y += m.vy * boost;
+            m.x += m.vx + Math.sin(t * 0.6 + m.phase) * 0.16;
+
+            if (m.y < -m.r - 20) {
+              m.y = h + m.r + 20;
+              m.x = Math.random() * w;
+            }
+            if (m.x < -m.r - 20) m.x = w + m.r;
+            if (m.x > w + m.r + 20) m.x = -m.r;
+
+            const twinkle = 0.65 + 0.35 * Math.sin(t * m.twinkleSpeed + m.phase);
+            const alpha = m.baseAlpha * twinkle;
+            const [r, g, b] = m.col;
+
+            if (m.isBokeh) {
+              const grad = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r);
+              grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`);
+              grad.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.4).toFixed(3)})`);
+              grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      // Initialize
+      applyLanguage(currentLang);
+      initCelebrationBg();
+      initThreeScene();
+      initPdfTemplate();
+    });
+  </script>
+</body>
+
+</html>

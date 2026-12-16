@@ -150,5 +150,13 @@ window.COURSE_DATA = [
     "title": "5.1 Reference",
     "file": "05_Reference/01_Reference.md",
     "content": "# Reference\n\n- [Hugging Face LeRobot GitHub Repository](https://github.com/huggingface/lerobot)\n- [Seeed Studio reBot Arm B601-RS Assembled Kit with Gripper](https://www.seeedstudio.com/reBot-Arm-B601-RS-Assembled-Kit-with-Gripper-p-6865.html)\n- [NVIDIA Jetson Thor Platform Overview](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/)\n- [NVIDIA Isaac-GR00T GitHub Repository](https://github.com/NVIDIA/Isaac-GR00T/)\n- [NVIDIA Developer Blog: Bridging the Sim-to-Real Gap for Industrial Robotic Assembly Applications Using NVIDIA Isaac Lab](https://developer.nvidia.com/blog/bridging-the-sim-to-real-gap-for-industrial-robotic-assembly-applications-using-nvidia-isaac-lab/)\n- [NVIDIA Cosmos3 Transfer](https://research.nvidia.com/labs/cosmos-lab/cosmos3/)\n"
+  },
+  {
+    "id": "6.1",
+    "chapter": 6,
+    "chapterTitle": "6. Final Assessment",
+    "title": "6.1 Course Quiz & Certificate",
+    "type": "quiz",
+    "content": "# Physical AI Final Quiz & Official Certificate\n\nComplete the 15-question assessment to verify your mastery of the Sim-to-Real VLA pipeline and unlock your official Certificate of Completion."
   }
 ];

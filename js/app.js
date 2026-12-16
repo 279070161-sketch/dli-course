@@ -38,7 +38,7 @@
       stackTitle: 'Physical AI & VLA Model Technical Stack',
       stackSub: 'Master cutting-edge robotics learning pipelines with industry-grade software and hardware targets.',
       chaptersTitle: 'Course Curriculum',
-      chaptersSub: 'Explore the complete 5-chapter, 19-module hands-on curriculum.',
+      chaptersSub: 'Explore the complete 6-chapter, 20-module hands-on curriculum with final certification.',
       pipelineTitle: 'End-to-End Learning Pipeline',
       pipelineSub: 'From robot calibration to edge inference — a complete Sim-to-Real VLA workflow in six steps.',
       feature1Title: '1. Real & Sim Data Collection',
@@ -79,7 +79,7 @@
       stackTitle: 'Physical AI & VLA 模型技术栈',
       stackSub: '通过行业级软件和硬件平台，掌握前沿机器人学习完整开发链路。',
       chaptersTitle: '课程大纲与模块',
-      chaptersSub: '探索完整的 5 大章节、19 个实战模块课程。',
+      chaptersSub: '探索完整的 6 大章节、20 个实战模块与结业认证测试。',
       pipelineTitle: '端到端学习工作流',
       pipelineSub: '从机械臂校准到边缘推理——完整的 Sim-to-Real VLA 六步工作流。',
       feature1Title: '1. 真实与仿真数据采集',
@@ -330,8 +330,8 @@
     // Update stats
     const statVals = document.querySelectorAll('.stat-val');
     const statLbls = document.querySelectorAll('.stat-lbl');
-    const vals = ['19', 'Sim-to-Real', '5', '20+ Learning hours'];
-    const valZh = ['19', 'Sim-to-Real', '5', '20h+ 学习时长'];
+    const vals = ['20', 'Sim-to-Real', '6', '20+ Learning hours'];
+    const valZh = ['20', 'Sim-to-Real', '6', '20h+ 学习时长'];
     const lbls = ['landingModules', 'landingPipeline', 'landingChapters', 'landingLevel'];
     statVals.forEach((el, i) => { el.textContent = currentLang === 'zh' ? valZh[i] : vals[i]; });
     statLbls.forEach((el, i) => { if (lbls[i]) el.textContent = t(lbls[i]); });
@@ -523,8 +523,8 @@
       group.innerHTML = `
         <div class="sidebar-group-title">${ch.chapterTitle}</div>
         ${ch.lessons.map(l => `
-          <a class="sidebar-link" data-lesson-id="${l.id}">
-            <span>${l.title}</span>
+          <a class="sidebar-link ${l.type === 'quiz' ? 'sidebar-link-quiz' : ''}" data-lesson-id="${l.id}">
+            <span>${l.type === 'quiz' ? '<i class="fas fa-award" style="margin-right:0.4rem;color:var(--nv-green);"></i>' : ''}${l.title}</span>
             <i class="fas fa-chevron-right" style="font-size: 0.7rem; opacity: 0.5;"></i>
           </a>
         `).join('')}
@@ -567,6 +567,34 @@
 
   // Render Markdown Content & Custom Blocks
   function renderMarkdownContent(lesson) {
+    // Interactive Final Assessment Quiz Module
+    if (lesson.type === 'quiz' && window.DLIQuiz) {
+      window.DLIQuiz.render(markdownBody, currentLang, {
+        showToast,
+        trackEvent: window.trackEvent,
+        onTocUpdate: (items) => {
+          if (!tocList) return;
+          if (!items || !items.length) {
+            tocList.innerHTML = `<li style="color:var(--text-muted);font-size:0.8rem;">${t('noSubHeaders')}</li>`;
+            return;
+          }
+          tocList.innerHTML = items.map((item, idx) => `
+            <li class="toc-item level-2">
+              <a href="#${item.id}" class="toc-link ${idx === 0 ? 'active' : ''}" data-target="${item.id}">${item.text}</a>
+            </li>
+          `).join('');
+          tocList.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+              e.preventDefault();
+              const target = document.getElementById(link.getAttribute('data-target'));
+              if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          });
+        }
+      });
+      return;
+    }
+
     let rawMd = lesson.content;
 
     // Convert GitHub Callout Alerts (> [!NOTE], > [!WARNING], > [!CAUTION], > [!IMPORTANT], > [!TIP])
